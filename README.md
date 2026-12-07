@@ -1,7 +1,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
-  <img src="./assets/hero-light.svg" width="100%" alt="Prathyuush Raj, founder of Ontral AI. Conceptual illustration: four stacked planes on one probe. The reward reports success: its mark sits on the probe. The requirement was not met: its mark has moved off the probe. I build the systems that check.">
+  <img src="./assets/hero-light.svg" width="100%" alt="Prathyush Raj, founder of Ontral AI. Conceptual illustration: four stacked planes on one probe. The reward reports success: its mark sits on the probe. The requirement was not met: its mark has moved off the probe. I build the systems that check.">
 </picture>
 
 I founded [Ontral AI](https://ontral.dev). I build tools that check whether a reinforcement-learning or agent-evaluation environment rewards what its task actually requires, and that record each finding as evidence whose integrity anyone can check.
