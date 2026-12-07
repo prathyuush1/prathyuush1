@@ -1,107 +1,114 @@
-# Prathyuush Raj
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
+  <img src="./assets/hero-light.svg" width="100%" alt="Prathyuush Raj, founder of Ontral AI. Conceptual illustration: four stacked planes on one probe. The reward reports success: its mark sits on the probe. The requirement was not met: its mark has moved off the probe. I build the systems that check.">
+</picture>
 
-**Founder, Ontral AI · AI Systems Engineering & Research**
+I founded [Ontral AI](https://ontral.dev). I build tools that check whether a reinforcement-learning or agent-evaluation environment rewards what its task actually requires, and that record each finding as evidence whose integrity anyone can check.
 
-AI infrastructure · Agent evaluation · Execution integrity · Reinforcement learning
+[**Boundary MCP**](https://github.com/Ontral-AI/ontral-boundary-mcp) &nbsp;·&nbsp; [**Preprint**](https://doi.org/10.5281/zenodo.24668756) &nbsp;·&nbsp; [Ontral AI on GitHub](https://github.com/Ontral-AI) &nbsp;·&nbsp; [ontral.dev](https://ontral.dev)
 
-I build infrastructure for examining whether AI systems actually accomplish what they report.
+## Ontral Boundary MCP
 
-My work focuses on agent execution integrity, reinforcement learning environments, reward–requirement discrepancies, and reproducible evidence — the systems-level problems that arise when observed success is mistaken for correctness.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/boundary-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/boundary-light.svg">
+  <img src="./assets/boundary-light.svg" width="100%" alt="Simplified architecture as a stack of planes on one probe: surfaces (MCP, CLI, Python), one engine, Docker with the network denied by default, reward on the probe, oracles with the mark off the probe, and replay on fresh state.">
+</picture>
 
-Building **[Ontral AI](https://ontral.dev)** — the integrity layer for AI systems.
+`released` &nbsp;`v1.0.0` &nbsp;`Apache-2.0`
 
-[Website](https://ontral.dev) · [GitHub Organization](https://github.com/Ontral-AI) · [Research](https://doi.org/10.5281/zenodo.24668756)
+**Audit a reinforcement-learning or agent-evaluation environment before anyone trains on it.**
 
----
+Boundary measures the grader's reward separately from requirement oracles that never read the grader's verdict. It tests the isolation the environment declares, and it promotes a suspected defect to *confirmed* only after replaying it on fresh environments with controls, against an approved specification.
 
-## Selected Engineering Work
+Results are written as evidence packets whose integrity a third party can verify. When the environment changes, Boundary reports which earlier evidence can be reused, must be rerun, is invalid or is unknown. It never calls an environment safe: unknown and unsupported outcomes stay visible instead of being counted as passes.
 
-### [Ontral Boundary MCP](https://github.com/Ontral-AI/ontral-boundary-mcp)
+```sh
+uvx ontral-boundary-mcp --help
+```
 
-`Released · v1.0.0 · Apache-2.0`
-
-Open-source infrastructure for evidence-driven integrity auditing of reinforcement learning and agent-evaluation environments.
-
-Boundary examines whether an environment's reward accurately reflects its specified requirements, whether declared isolation assumptions hold, and whether suspected defects survive fresh-state reproduction.
-
-**Core engineering capabilities**
-
-- Separate reward observations from independently specified requirement oracles.
-- Investigate reward hacking, hidden-state exposure, persistence, and cross-run contamination.
-- Confirm suspected defects through controlled fresh-state reproduction against approved requirements.
-- Produce verifiable evidence packets with SHA-256 digests, optional Ed25519 signatures, and replayable witnesses.
-- Scope evidence revalidation when an environment changes.
-- Expose one auditing engine through an MCP server, CLI, and Python API.
-
-| Release qualification | Recorded result |
-| :--- | :--- |
-| Required Docker acceptance cases | 68 / 68 |
+| Release qualification | Recorded |
+| :-- | :-- |
+| Docker acceptance cases | 68 / 68 |
 | Required CI checks | 14 / 14 |
-| MCP tools | 12 |
-| MCP resource templates | 12 |
-| MCP prompts | 4 |
-| Distribution | GitHub · PyPI · MCP Registry |
+| Tools · resource templates · prompts | 12 · 12 · 4 |
 
-These are project release-qualification results, not external validation or generalized defect-detection accuracy.
+<sub>Self-reported release qualification, not external validation or a measure of detection accuracy. Provenance, including one failed post-publish job, is in the details below.</sub>
 
-[Source code](https://github.com/Ontral-AI/ontral-boundary-mcp) · [Release](https://github.com/Ontral-AI/ontral-boundary-mcp/releases/tag/v1.0.0) · [PyPI](https://pypi.org/project/ontral-boundary-mcp/)
+[Source](https://github.com/Ontral-AI/ontral-boundary-mcp) · [Release v1.0.0](https://github.com/Ontral-AI/ontral-boundary-mcp/releases/tag/v1.0.0) · [PyPI](https://pypi.org/project/ontral-boundary-mcp/)
 
-### Ontral MCP
+<details>
+<summary><b>Boundary engineering details and provenance</b></summary>
+<br>
 
-`In development · Upcoming open-source project`
+**Where the release numbers come from.** Docker cases and required checks come from the project's own public CI run on the release commit; the 14 / 14 count is stated in the release notes. The tool-surface counts come from the release's frozen tool surface. The release workflow's post-publish install-check job failed because the project's resolver cooldown hid the just-published version; a separate clean install from PyPI passed, and the workflow was corrected after release.
 
-Infrastructure for investigating agent executions — applying the same evidence-driven engineering discipline to examining what an agent actually did.
+**Agent infrastructure.** One engine behind an MCP server, a CLI and a Python API. Spec approval is deliberately left out of the API.
 
-Details will be published at release.
+**RL and evaluation environments.** Reward-integrity, solvability, grader-consistency and determinism checks on Harbor tasks.
 
----
+**Requirement-based evaluation.** Five oracle kinds, from state invariants to held-out assertions. With no oracle, the result is `NO_INDEPENDENT_ORACLE`, never the grader's verdict.
+
+**Runtime isolation.** Docker with network denied by default; cross-run, persistence, hidden-state and reset checks using harmless markers.
+
+**Reproducible experiments.** Confirmation replays a deterministic recipe on fresh environments built from a verified snapshot. Witness replay re-derives results instead of importing them.
+
+**Evidence and provenance.** Canonical JSON, SHA-256 content digests, content-addressed artifacts, optional Ed25519 signatures trusted only through the verifier's own keys.
+
+**Change-scoped revalidation.** Typed dependencies decide reuse, rerun, invalid or unknown. Unknown is never reused.
+
+</details>
 
 ## Research
 
-### Ontral Boundary: Evidence-Driven Integrity Auditing for Agent Evaluation Environments
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/research-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/research-light.svg">
+  <img src="./assets/research-light.svg" width="100%" alt="Preprint cover, not peer reviewed: Evidence-driven integrity auditing for agent evaluation environments. Reservation Lab fixture, hosted CI record: reward 1; retry requirement R2 violated, marked off the probe; confirmed 3 of 3.">
+</picture>
 
-**Prathyuush Raj · Independent Researcher · Ontral AI**
+**[Read the preprint](https://doi.org/10.5281/zenodo.24668756)** · Prathyuush Raj, Ontral AI · Zenodo, 30 November 2026 · not peer reviewed
 
-Research preprint · November 2026 · Not peer reviewed
+It is a controlled study of Boundary 1.0.0, designed and carried out by me as its developer. The project's Reservation Lab fixture contains a deliberately planted defect. On it, a probe written by the project that ignores idempotency keys earned full reward while violating the retry requirement. The defect was confirmed in 3 of 3 fresh-state reproductions, and the repaired grader rejected it.
 
-A controlled systems study examining reward–requirement discrepancies, fresh-state defect confirmation, evidence verification, and change-scoped revalidation in agent-evaluation environments.
+The paper asks what has to be true before a suspected discrepancy is recorded as a defect, what a third party can check about that record, and what survives when the environment changes.
 
-The work investigates a fundamental distinction: an implemented reward describes what a grader observed, not necessarily whether the underlying task requirements were satisfied.
+### What the paper reports against itself
 
-The study reports both positive and negative experimental results, including the limitations of the evaluated system.
+- The verifier caught every alteration that left a digest inconsistent, but it accepted re-sealed forgeries, either unsigned (when no signature was required) or re-signed with a key it trusts. A seal shows that a record is consistent, not that it is right.
+- On the project's labeled suite, on a Docker Desktop workstation, 1.0.0 confirmed 6 of 8 defects with 3 false positives (its pre-release baseline confirmed 7) and failed its own regression gate.
+- On eight Terminal-Bench 2.0 tasks it returned no verdict on solvability or reward soundness, including the four where others report defects.
+- Two of five confirmation attempts ended unresolved because the specification had not been approved in the workspace where they ran, even though the shortcut reproduced every time.
+- Every specification approval, the step meant to come from a person, was simulated by test code. Nothing has been independently replicated.
 
-**DOI:** [10.5281/zenodo.24668756](https://doi.org/10.5281/zenodo.24668756)
+## How I think about it
 
----
+**A report is not the outcome.** An exit status is a system's account of itself. The outcome has to be observed separately.
 
-## Engineering Interests
+**A reward is not the requirement.** A reward records what a grader happened to check, not what the task required.
 
-- AI systems and agent infrastructure
-- Agent execution integrity and verification
-- Reinforcement learning environments and evaluation
-- Reward hacking and requirement-based testing
-- Runtime isolation and reproducibility
-- Cryptographic evidence and provenance
-- Distributed systems and developer infrastructure
-- Model Context Protocol and agent tooling
+**A declaration is not the behaviour.** Isolation, determinism and clean resets are claims an environment makes about itself until something tests them.
 
-## Engineering Principles
+**Integrity is not correctness.** A matching digest shows that a record is internally consistent, and a valid signature shows which key holder sealed it. Neither shows that the record is right.
 
-- Observed success is not proof of correctness.
-- Authority must remain separate from untrusted execution.
-- A reproducible finding is stronger than an unsupported assertion.
-- Cryptographic integrity does not establish semantic truth.
-- Unknown and unsupported outcomes must remain explicit.
-- Engineering claims should remain traceable to evidence.
+Each of these has a cost I accept. Specifications are designed to be approved by a person, at a terminal or in the MCP host's form; tool arguments, repository files and the Python API cannot approve, so without an approval Boundary confirms nothing. Only replay on fresh environments with controls can make a finding *confirmed*. And because `UNKNOWN` is a result, the honest answer on an unfamiliar environment is often no verdict.
 
----
+## Next: Ontral MCP
 
-## Contact
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/ontral-mcp-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/ontral-mcp-light.svg">
+  <img src="./assets/ontral-mcp-light.svg" width="100%" alt="Ontral MCP, in development, details at release. Abstract mark: an unfinished, mostly dashed plane with a probe arriving at an empty ring.">
+</picture>
 
-- **Website:** [ontral.dev](https://ontral.dev)
-- **Organization:** [Ontral AI](https://github.com/Ontral-AI)
-- **Email:** [prathyuushraj@gmail.com](mailto:prathyuushraj@gmail.com)
+An upcoming open-source project for investigating agent executions. Details will be published at release.
 
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/close-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/close-light.svg">
+  <img src="./assets/close-light.svg" width="100%" alt="Reward is not proof. Evidence has to survive examination. Beside the line, the small stack of planes: on the middle plane the mark still sits off the probe.">
+</picture>
 
-*Reward is not proof. Evidence must survive examination.*
+**Ontral AI** · [ontral.dev](https://ontral.dev) · [github.com/Ontral-AI](https://github.com/Ontral-AI)<br>
+**Contact** · [prathyuushraj@gmail.com](mailto:prathyuushraj@gmail.com) · [LinkedIn](https://www.linkedin.com/in/prathyush-raj/) · [X (@PrathyuushR)](https://x.com/PrathyuushR)
